@@ -1,4 +1,5 @@
 import pandas as pd
+import matplotlib.pyplot as plt
 
 podaci = pd.read_csv("data/final_test.csv")
 
@@ -22,3 +23,21 @@ print("\nBroj ponovljenih redova:", podaci.duplicated().sum())
 
 print("\nBroj primera za svaku velicinu:")
 print(podaci["size"].value_counts())
+
+velicine = ["XXS", "S", "M", "L", "XL", "XXL", "XXXL"]
+
+broj_velicina = podaci["size"].value_counts().reindex(velicine)
+
+plt.bar(velicine, broj_velicina, color="skyblue")
+plt.title("Raspodela velicina odece")
+plt.xlabel("Velicina")
+plt.ylabel("Broj primera")
+plt.show()
+
+prosecna_tezina = podaci.groupby("size")["weight"].mean().reindex(velicine)
+
+plt.bar(velicine, prosecna_tezina, color="lightgreen")
+plt.title("Prosecna tezina po velicini odece")
+plt.xlabel("Velicina")
+plt.ylabel("Prosecna tezina (kg)")
+plt.show()
