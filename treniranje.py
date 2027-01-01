@@ -1,7 +1,7 @@
 import pandas as pd
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.dummy import DummyClassifier
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, classification_report
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.neighbors import KNeighborsClassifier
@@ -50,3 +50,15 @@ knn = KNeighborsClassifier(n_neighbors=5)
 knn.fit(X_train_scaled, y_train)
 predikcija_knn = knn.predict(X_test_scaled)
 print("KNN tacnost:", accuracy_score(y_test, predikcija_knn))
+
+print("\nDummy:")
+print(classification_report(y_test, predikcija_dummy, zero_division=0))
+
+print("\nDecision Tree:")
+print(classification_report(y_test, predikcija_stablo, zero_division=0))
+
+print("\nRandom Forest:")
+print(classification_report(y_test, predikcija_suma, zero_division=0))
+
+print("\nKNN:")
+print(classification_report(y_test, predikcija_knn, zero_division=0))
