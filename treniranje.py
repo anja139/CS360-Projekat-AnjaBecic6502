@@ -1,4 +1,5 @@
 import pandas as pd
+import joblib
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.model_selection import GroupShuffleSplit
@@ -117,3 +118,7 @@ najbolji_model = pretraga.best_estimator_
 predikcija_najbolji = najbolji_model.predict(X_test)
 
 print("Tacnost nakon optimizacije:", accuracy_score(y_test, predikcija_najbolji))
+
+joblib.dump(najbolji_model, "model.pkl")
+
+print("Model je uspesno sacuvan.")
