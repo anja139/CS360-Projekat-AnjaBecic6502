@@ -8,6 +8,8 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import GroupKFold, cross_val_score
+from sklearn.pipeline import make_pipeline
 
 podaci = pd.read_csv("data/final_test.csv")
 
@@ -81,3 +83,19 @@ prikazi_matricu(predikcija_dummy, "Dummy")
 prikazi_matricu(predikcija_stablo, "Decision Tree")
 prikazi_matricu(predikcija_suma, "Random Forest")
 prikazi_matricu(predikcija_knn, "KNN")
+
+grupe_train = grupe.iloc[trening]
+validacija = GroupKFold(n_splits=5)
+
+def proveri_model(model, naziv):
+    rezultati = cross_val_score(
+        model, X_train, y_train,
+        cv=validacija, groups=grupe_train
+    )
+    print(naziv, "prosecna tacnost:", rezultati.mean())
+
+
+proveri_model(dummy, "Dummy")
+proveri_model(stablo, "Decision Tree")
+proveri_model(suma, "Random Forest")
+proveri_model(make_pipeline(StandardScaler(), knn), "KNN")
