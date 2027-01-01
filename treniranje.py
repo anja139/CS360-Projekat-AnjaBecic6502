@@ -10,6 +10,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import GroupKFold, cross_val_score
 from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import GridSearchCV
 
 podaci = pd.read_csv("data/final_test.csv")
 
@@ -99,3 +100,20 @@ proveri_model(dummy, "Dummy")
 proveri_model(stablo, "Decision Tree")
 proveri_model(suma, "Random Forest")
 proveri_model(make_pipeline(StandardScaler(), knn), "KNN")
+
+parametri = {
+    "n_estimators": [50, 100],
+    "max_depth": [10, 20, None]
+}
+
+pretraga = GridSearchCV(suma, parametri, cv=validacija, scoring="accuracy")
+
+pretraga.fit(X_train, y_train, groups=grupe_train)
+
+print("Najbolji parametri:", pretraga.best_params_)
+print("Najbolja prosecna tacnost:", pretraga.best_score_)
+
+najbolji_model = pretraga.best_estimator_
+predikcija_najbolji = najbolji_model.predict(X_test)
+
+print("Tacnost nakon optimizacije:", accuracy_score(y_test, predikcija_najbolji))
