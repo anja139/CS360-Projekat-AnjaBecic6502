@@ -1,4 +1,6 @@
 import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.dummy import DummyClassifier
 from sklearn.metrics import accuracy_score, classification_report
@@ -62,3 +64,20 @@ print(classification_report(y_test, predikcija_suma, zero_division=0))
 
 print("\nKNN:")
 print(classification_report(y_test, predikcija_knn, zero_division=0))
+
+velicine = ["XXS", "S", "M", "L", "XL", "XXL", "XXXL"]
+
+def prikazi_matricu(predikcija, naziv):
+    ConfusionMatrixDisplay.from_predictions(
+        y_test, predikcija, labels=velicine, cmap="Blues"
+    )
+    plt.title(naziv)
+    plt.xlabel("Predvidjena velicina")
+    plt.ylabel("Stvarna velicina")
+    plt.show()
+
+
+prikazi_matricu(predikcija_dummy, "Dummy")
+prikazi_matricu(predikcija_stablo, "Decision Tree")
+prikazi_matricu(predikcija_suma, "Random Forest")
+prikazi_matricu(predikcija_knn, "KNN")
